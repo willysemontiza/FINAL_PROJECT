@@ -1,8 +1,6 @@
 import java.util.Scanner;
 
-/**
- * Main class: menu loop, validation and reservation workflow.
- */
+
 public class ReservationApp {
     private static final Scanner scanner = new Scanner(System.in);
     private static Room[] rooms;
@@ -39,7 +37,6 @@ public class ReservationApp {
         }
     }
 
-    // Sample data loaded in a parent-type array at startup.
     private static void loadRooms() {
         rooms = new Room[] {
             new StandardRoom(101, 2, 1200.00),
@@ -51,7 +48,6 @@ public class ReservationApp {
         };
     }
 
-    // Polymorphism: loop over Room[] and call the overridden displayInfo().
     private static void viewRooms() {
         System.out.println();
         System.out.printf("%-6s %-10s %-9s %-14s %s%n",
@@ -62,7 +58,6 @@ public class ReservationApp {
     }
 
     private static void reserveRoom() {
-        // Room number
         Integer number = readInt("Enter room number: ");
         if (number == null) {
             System.out.println("Room number must be a number.");
@@ -78,7 +73,6 @@ public class ReservationApp {
             return;
         }
 
-        // Guest name
         System.out.print("Enter guest name: ");
         String name = scanner.nextLine().trim();
         if (name.isEmpty()) {
@@ -86,7 +80,6 @@ public class ReservationApp {
             return;
         }
 
-        // Number of guests
         Integer guests = readInt("Number of guests: ");
         if (guests == null) {
             System.out.println("Number of guests must be a number.");
@@ -101,7 +94,6 @@ public class ReservationApp {
             return;
         }
 
-        // Number of nights
         Integer nights = readInt("Number of nights: ");
         if (nights == null) {
             System.out.println("Number of nights must be a number.");
@@ -112,7 +104,6 @@ public class ReservationApp {
             return;
         }
 
-        // Interface: reserve() is called through a Reservable reference.
         Reservable reservable = room;
         reservable.reserve(name);
 
@@ -122,7 +113,7 @@ public class ReservationApp {
     private static void printSummary(Room room, int guests, int nights) {
         double roomCharge = room.getRatePerNight() * nights;
         double extras = room.getExtras(nights);
-        double total = room.computeCost(nights); // each room computes its own cost
+        double total = room.computeCost(nights);
 
         System.out.println();
         System.out.println("---------- Reservation Summary ----------");
@@ -146,7 +137,6 @@ public class ReservationApp {
         return null;
     }
 
-    // Returns null if the input is not a whole number, so letters never crash the program.
     private static Integer readInt(String prompt) {
         System.out.print(prompt);
         String line = scanner.nextLine().trim();
